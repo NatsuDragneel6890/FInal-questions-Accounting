@@ -3,7 +3,95 @@
 <title>MCQ Revision: Questions 1–18</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap">
-<style>section{box-sizing:border-box;padding:128px;background:#F4EFE4;color:#1D2A24;font-family:'Nunito Sans',Verdana,sans-serif}
+<style>section { box-sizing: border-box; padding: 128px; background: #F4EFE4; color: #1D2A24; font-family: 'Nunito Sans', Verdana, sans-serif; }
+h1, h2, h3 { font-family: 'Domine', Georgia, serif; }
+
+/* Dark title and closing slides */
+section.darkslide { background: #1D2A24; color: #F4EFE4; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.darkslide .kicker { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: #E8B04B; }
+.darkslide h1 { font-size: 96px; font-weight: 700; line-height: 1.1; color: #F4EFE4; }
+.darkslide .sub { font-size: 36px; line-height: 1.3; color: #D9D2C2; width: 1300px; }
+.darkslide .by { font-size: 32px; font-weight: 700; color: #F4EFE4; margin-top: 40px; }
+
+/* Question slide layout */
+.cols { display: flex; gap: 72px; height: 824px; }
+.left { width: 820px; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+.right { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.right.spaced { gap: 28px; }
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: #A3470D; }
+
+/* Question text and its highlight copies */
+.qwrap { position: relative; width: 820px; }
+.q { font-size: 36px; font-weight: 600; line-height: 1.3; color: #1D2A24; }
+.q.hl { position: absolute; left: 0; top: 0; width: 820px; background: #F4EFE4; }
+.kw { color: #A3470D; }
+
+/* Options */
+.opts { display: flex; flex-direction: column; gap: 12px; }
+.opt { display: flex; align-items: center; gap: 20px; padding: 14px 24px; border-radius: 14px; background: #FBF8F1; border: 2px solid #D8CFBC; }
+.ol { font-size: 32px; font-weight: 700; width: 36px; color: #1D2A24; }
+.ot { font-size: 32px; flex: 1; color: #1D2A24; }
+.tag { font-size: 24px; font-weight: 700; padding: 4px 18px; border-radius: 40px; background: #2D6E48; color: #F4EFE4; }
+
+/* Click steps */
+.fragment { opacity: 0; transition: opacity .35s ease; }
+.fragment.visible { opacity: 1; }
+.once.fragment.visible { opacity: 0; }
+.once.fragment.current-fragment { opacity: 1; }
+.dim.fragment.visible { opacity: .45; }
+.dim.fragment.current-fragment { opacity: 1; }
+.opt.ans.fragment { opacity: 1; transition: background-color .35s ease, border-color .35s ease; }
+.opt.ans.fragment.visible { background: #D3E8D8; border-color: #2D6E48; }
+
+/* Flow-chart cards */
+.step { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.arr { width: 26px; height: 40px; background: #B9AE97; }
+.card { width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 18px 28px; border-radius: 16px; background: #FBF8F1; border: 2px solid #D8CFBC; }
+.lab { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #A3470D; }
+.main { font-size: 32px; font-weight: 600; line-height: 1.25; color: #1D2A24; }
+.calc { font-size: 32px; font-weight: 700; font-family: 'Domine', Georgia, serif; color: #2D6E48; }
+.card.dark { background: #1D2A24; border-color: #1D2A24; }
+.card.dark .lab { color: #E8B04B; }
+.card.dark .main { color: #F4EFE4; }
+.card.dark .calc { color: #E8B04B; }
+.card.carry { background: #F4EFE4; border: 2px dashed #B9AE97; }
+.card.carry .lab { color: #5E665F; }
+.card.carry .main { color: #3E4A44; }
+
+/* Chain: assets to sales to income */
+.chainhead { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #5E665F; margin-bottom: 12px; }
+.chain { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.node { width: 100%; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; border-radius: 14px; background: #FBF8F1; border: 2px solid #D8CFBC; }
+.nk { font-size: 32px; color: #3E4A44; }
+.nv { font-size: 36px; font-weight: 700; font-family: 'Domine', Georgia, serif; color: #1D2A24; }
+.link { display: flex; align-items: center; gap: 16px; }
+.linklab { font-size: 24px; font-weight: 700; color: #A3470D; }
+.gapbig { height: 28px; }
+
+/* Q5 rows */
+.prompt { font-size: 36px; font-weight: 700; font-family: 'Domine', Georgia, serif; line-height: 1.3; color: #1D2A24; margin-bottom: 28px; }
+.row { display: flex; align-items: center; gap: 24px; padding: 22px 28px; border-radius: 16px; background: #FBF8F1; border: 2px solid #D8CFBC; margin-bottom: 20px; }
+.rowtext { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.verdict { display: flex; align-items: center; gap: 10px; padding: 10px 26px; border-radius: 40px; }
+.verdict.no { background: #9C3B2A; }
+.verdict.yes { background: #2D6E48; }
+.vword { font-size: 32px; font-weight: 700; color: #F4EFE4; }
+.vi { width: 32px; height: 32px; color: #F4EFE4; }
+
+/* Banks slide */
+section.banks { padding: 128px 128px 160px; display: flex; flex-direction: column; gap: 24px; }
+.title { font-size: 56px; font-weight: 700; line-height: 1.15; color: #1D2A24; }
+.bankcols { display: flex; gap: 48px; }
+.bank { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 20px; background: #EAE3D3; }
+.bname { font-size: 36px; font-weight: 700; color: #1D2A24; }
+.roi { font-size: 36px; font-weight: 700; font-family: 'Domine', Georgia, serif; color: #2D6E48; }
+.takeaway { padding: 24px 32px; border-radius: 16px; background: #1D2A24; }
+.takeline { font-size: 32px; line-height: 1.3; color: #F4EFE4; }
+.source { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: #5E665F; }
+
+
+
+section{box-sizing:border-box;padding:128px;background:#F4EFE4;color:#1D2A24;font-family:'Nunito Sans',Verdana,sans-serif}
 h1,h2,h3{font-family:'Domine',Georgia,serif}
 section.darkslide{background:#1D2A24;color:#F4EFE4;display:flex;flex-direction:column;justify-content:center;gap:28px}
 .darkslide .kicker{font-size:24px;font-weight:700;letter-spacing:3px;color:#E8B04B}
@@ -20,11 +108,11 @@ section.darkslide{background:#1D2A24;color:#F4EFE4;display:flex;flex-direction:c
 .ol{font-size:32px;font-weight:700;width:36px;color:#1D2A24}
 .ot{font-size:32px;flex:1;color:#1D2A24}
 .tag{font-size:24px;font-weight:700;padding:4px 18px;border-radius:40px;background:#2D6E48;color:#F4EFE4}
-.fragment{opacity:0;transform:translateY(18px);transition:opacity .4s ease,transform .4s ease}
-.fragment.visible{opacity:1;transform:none}
+.fragment{opacity:0;transition:opacity .35s ease}
+.fragment.visible{opacity:1}
 .opt.ans.fragment{opacity:1;transform:none;transition:background-color .35s ease,border-color .35s ease}
 .opt.ans.fragment.visible{background:#D3E8D8;border-color:#2D6E48}
-.tag.fragment{transform:scale(.6)}
+.tag.fragment{transform:scale(.6);transition:opacity .35s ease,transform .35s ease}
 .tag.fragment.visible{transform:scale(1)}
 .step{display:flex;flex-direction:column;align-items:center;gap:8px}
 .card{width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:18px 28px;border-radius:16px;background:#FBF8F1;border:2px solid #D8CFBC}
@@ -37,6 +125,17 @@ section.darkslide{background:#1D2A24;color:#F4EFE4;display:flex;flex-direction:c
 .card.dark .main{color:#F4EFE4}
 .card.dark .calc{color:#E8B04B}
 .card.carry{background:#F4EFE4;border:2px dashed #B9AE97}
+.tight .step{gap:4px}
+.tight .card{padding:10px 24px;gap:2px}
+.tight .main{font-size:28px}
+.tight .lab{font-size:22px}
+.tight .calc{font-size:28px}
+.tight .calc.sm{font-size:24px}
+.tight x-shape{height:24px!important}
+.kw{background:#F6D776;color:#1D2A24;box-shadow:0 0 0 4px #F6D776;border-radius:3px}
+.kw u{text-decoration:none}
+.mk.fragment{opacity:1;border-radius:3px;transition:background-color .35s ease,box-shadow .35s ease}
+.mk.fragment.visible{background:#F6D776;box-shadow:0 0 0 4px #F6D776;color:#1D2A24}
 
 * { margin: 0; }
 html, body { height: 100%; background: #101613; overflow: hidden; }
@@ -50,7 +149,7 @@ x-shape, x-icon { display: block; }
 x-shape[kind="arrow-down"] { clip-path: polygon(30% 0, 70% 0, 70% 58%, 100% 58%, 50% 100%, 0 58%, 30% 58%); }
 x-icon svg { width: 100%; height: 100%; display: block; }
 /* marker-style keyword highlight (works in the browser) */
-.xkw { background: #F6D776; color: #1D2A24; box-shadow: 0 0 0 4px #F6D776; border-radius: 3px; }
+.kw { background: #F6D776; color: #1D2A24; box-shadow: 0 0 0 4px #F6D776; border-radius: 3px; }
 .kw u { text-decoration: none; }
 /* cards rise in as they appear */
 .step.fragment, .card.fragment, .row.fragment, .bank.fragment, .takeaway.fragment {
@@ -58,6 +157,12 @@ x-icon svg { width: 100%; height: 100%; display: block; }
 .step.fragment.visible, .card.fragment.visible, .row.fragment.visible, .bank.fragment.visible, .takeaway.fragment.visible { transform: none; }
 .tag.fragment { transform: scale(.6); transition: opacity .3s ease, transform .3s cubic-bezier(.3,1.6,.5,1); }
 .tag.fragment.visible { transform: scale(1); }
+.card.gl { position: relative; }
+.glow { position: absolute; left: -6px; top: -6px; right: -6px; bottom: -6px; border: 4px solid #E0A526; border-radius: 20px;
+  box-shadow: 0 0 0 8px rgba(246,215,118,.45), 0 0 28px rgba(224,165,38,.45); pointer-events: none; }
+.mk.fragment { opacity: 1; transform: none; border-radius: 3px; transition: background-color .35s ease, box-shadow .35s ease; }
+.mk.fragment.visible { background: #F6D776; box-shadow: 0 0 0 4px #F6D776; color: #1D2A24; }
+.card.dark .mk.fragment.visible { color: #1D2A24; }
 #notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto; background: rgba(16,22,19,.94);
   color: #F4EFE4; font: 18px/1.5 'Nunito Sans', Verdana, sans-serif; padding: 18px 28px; white-space: pre-wrap; display: none; z-index: 10; }
 #notes.on { display: block; }
@@ -67,53 +172,220 @@ x-icon svg { width: 100%; height: 100%; display: block; }
 <body>
 <div class="deck">
 <section id="cover" class="darkslide" data-transition="fade"><p class="kicker">MANAGERIAL ACCOUNTING · FINAL TEST REVISION</p><h1>MCQ Revision</h1><p class="sub">Questions 1–18: expenses and investment centers, service allocation, differential analysis, pricing and capital investment</p><aside>Good morning, everyone. We are covering questions 1–18 from the final test sample questions. Let’s get straight into it.</aside></section>
-<section id="q1" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 1</p><p class="q">Operating expenses that are directly traceable to, or incurred for the sole benefit of, a specific department are called:</p><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">Indirect expenses</p></div><div class="opt ans fragment" data-fragment-index="3"><p class="ol">B</p><p class="ot">Direct expenses</p><p class="tag fragment" data-fragment-index="3">Correct</p></div><div class="opt"><p class="ol">C</p><p class="ot">Fixed expenses</p></div><div class="opt"><p class="ol">D</p><p class="ot">Administrative expenses</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card"><p class="lab">DIRECTLY TRACEABLE</p><p class="main">Belongs to one department, so you can trace it straight to them</p><p class="calc">= Direct expense</p></div></div><div class="step fragment" data-fragment-index="2"><div class="card"><p class="lab">SHARED</p><p class="main">Serves more than one department, like rent or HR, so it has to be allocated</p><p class="calc">= Indirect expense</p></div></div></div></div><aside>Read the question out.
-Click 1: Directly Traceable. Belongs to one department, so you can trace it straight to them (= Direct expense)
-Click 2: Shared. Serves more than one department, like rent or HR, so it has to be allocated (= Indirect expense)
-Click 3: B turns green. Answer: B, Direct expenses.</aside></section>
-<section id="q2" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 2</p><p class="q">A company reports sales of $5,200,000, invested assets of $2,400,000, and operating expenses of $4,000,000. What is its rate of return on investment?</p><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">40%</p></div><div class="opt"><p class="ol">B</p><p class="ot">45%</p></div><div class="opt ans fragment" data-fragment-index="5"><p class="ol">C</p><p class="ot">50%</p><p class="tag fragment" data-fragment-index="5">Correct</p></div><div class="opt"><p class="ol">D</p><p class="ot">55%</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card "><p class="lab">WHAT WE INVESTED</p><p class="main">Investment = Invested assets = $2.4M</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card "><p class="lab">WHAT WE GET BACK</p><p class="main">Return = Income</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card"><p class="lab">FIND THE INCOME</p><p class="main">Income = Sales − Expenses</p><p class="calc">$5.2M − $4.0M = $1.2M</p></div></div><div class="step fragment" data-fragment-index="4"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">RATE OF RETURN ON INVESTMENT</p><p class="main">ROI = Income ÷ Invested assets</p><p class="calc">$1.2M ÷ $2.4M = 50%</p></div></div></div></div><aside>Read the question out.
-Click 1: What We Invested. Investment = Invested assets = $2.4M
-Click 2: What We Get Back. Return = Income
-Click 3: Find The Income. Income = Sales − Expenses ($5.2M − $4.0M = $1.2M)
-Click 4: Rate Of Return On Investment. ROI = Income ÷ Invested assets ($1.2M ÷ $2.4M = 50%)
-Click 5: C turns green. Answer: C, 50%.</aside></section>
-<section id="q3" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 3</p><p class="q">A division has a rate of return on investment of 18% and an investment turnover of 1.5. What is its profit margin?</p><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">10%</p></div><div class="opt ans fragment" data-fragment-index="5"><p class="ol">B</p><p class="ot">12%</p><p class="tag fragment" data-fragment-index="5">Correct</p></div><div class="opt"><p class="ol">C</p><p class="ot">15%</p></div><div class="opt"><p class="ol">D</p><p class="ot">27%</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card carry"><p class="lab">FROM QUESTION 2</p><p class="main">ROI = Income ÷ Invested assets</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card"><p class="lab">INVESTMENT TURNOVER</p><p class="main">How many dollars of sales each $1 of assets brings in</p><p class="calc">$100 of assets × 1.5 = $150 of sales</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card "><p class="lab">RETURN ON INVESTMENT: 18%</p><p class="main">18% of $100 of assets = $18 of income</p></div></div><div class="step fragment" data-fragment-index="4"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">PROFIT MARGIN</p><p class="main">Profit margin = Income ÷ Sales</p><p class="calc">$18 ÷ $150 = 12%</p></div></div></div></div><aside>Read the question out.
-Click 1: From Question 2. ROI = Income ÷ Invested assets
-Click 2: Investment Turnover. How many dollars of sales each $1 of assets brings in ($100 of assets × 1.5 = $150 of sales)
-Click 3: Return On Investment: 18%. 18% of $100 of assets = $18 of income
-Click 4: Profit Margin. Profit margin = Income ÷ Sales ($18 ÷ $150 = 12%)
-Click 5: B turns green. Answer: B, 12%.</aside></section>
-<section id="q4" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 4</p><p class="q">The ratio of income from operations to sales is called:</p><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">Investment turnover</p></div><div class="opt ans fragment" data-fragment-index="1"><p class="ol">B</p><p class="ot">Profit margin</p><p class="tag fragment" data-fragment-index="1">Correct</p></div><div class="opt"><p class="ol">C</p><p class="ot">Residual income</p></div><div class="opt"><p class="ol">D</p><p class="ot">Operating leverage</p></div></div></div><div class="right"></div></div><aside>Read the question out.
-Click 1: B turns green. Answer: B, Profit margin.</aside></section>
-<section id="q5" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 5</p><p class="q">Investment centers differ from profit centers because investment centers:</p><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">Are responsible for net income only</p></div><div class="opt ans fragment" data-fragment-index="1"><p class="ol">B</p><p class="ot">Can make decisions about invested assets</p><p class="tag fragment" data-fragment-index="1">Correct</p></div><div class="opt"><p class="ol">C</p><p class="ot">Are responsible only for revenues</p></div><div class="opt"><p class="ol">D</p><p class="ot">Have fewer responsibilities than cost centers</p></div></div></div><div class="right"></div></div><aside>Read the question out.
-Click 1: B turns green. Answer: B, Can make decisions about invested assets.</aside></section>
+<section id="q1" data-transition="fade">
+<div class="cols">
+<div class="left">
+<p class="eyebrow">QUESTION 1</p>
+<div class="qwrap">
+<p class="q">Operating expenses that are directly traceable to, or incurred for the sole benefit of, a specific department are called:</p>
+<p class="q hl fragment" data-fragment-index="1">Operating expenses that are <span class="kw"><u>directly</u></span> traceable to, or incurred for the sole benefit of, a specific department are called:</p>
+</div>
+<div class="opts">
+<div class="opt"><p class="ol">A</p><p class="ot">Indirect expenses</p></div>
+<div class="opt ans fragment" data-fragment-index="4"><p class="ol">B</p><p class="ot">Direct expenses</p><p class="tag fragment" data-fragment-index="4">Correct</p></div>
+<div class="opt"><p class="ol">C</p><p class="ot">Fixed expenses</p></div>
+<div class="opt"><p class="ol">D</p><p class="ot">Administrative expenses</p></div>
+</div>
+</div>
+<div class="right spaced">
+<div class="card fragment" data-fragment-index="2">
+<p class="lab">DIRECTLY TRACEABLE</p>
+<p class="main">Belongs to one department, so you can trace it straight to them</p>
+<p class="calc">= Direct expense</p>
+</div>
+<div class="card fragment" data-fragment-index="3">
+<p class="lab">SHARED</p>
+<p class="main">Serves more than one department, like rent or HR, so it has to be allocated</p>
+<p class="calc">= Indirect expense</p>
+</div>
+</div>
+</div>
+<aside>Read the question out.
+Click 1: “directly” highlights. That’s the keyword.
+Click 2: Direct expense card. Directly traceable to one department means direct expense.
+Click 3: Indirect expense card. Shared costs like rent or the HR team serve more than one department, so you can’t trace them to one. They have to be allocated, and they’re indirect.
+Click 4: B turns green. Answer: B, direct expenses.</aside>
+</section>
+<section id="q2" data-transition="fade">
+<div class="cols">
+<div class="left">
+<p class="eyebrow">QUESTION 2</p>
+<div class="qwrap">
+<p class="q">A company reports sales of $5,200,000, invested assets of $2,400,000, and operating expenses of $4,000,000. What is its rate of return on investment?</p>
+<p class="q hl fragment" data-fragment-index="2" data-until="2">A company reports sales of $5,200,000, <span class="kw"><u>invested assets of $2,400,000</u></span>, and operating expenses of $4,000,000. What is its rate of return on investment?</p>
+<p class="q hl fragment" data-fragment-index="3" data-until="4">A company reports <span class="kw"><u>sales of $5,200,000</u></span>, invested assets of $2,400,000, and operating <span class="kw"><u>expenses of $4,000,000</u></span>. What is its rate of return on investment?</p>
+</div>
+<div class="opts">
+<div class="opt"><p class="ol">A</p><p class="ot">40%</p></div>
+<div class="opt"><p class="ol">B</p><p class="ot">45%</p></div>
+<div class="opt ans fragment" data-fragment-index="7"><p class="ol">C</p><p class="ot">50%</p><p class="tag fragment" data-fragment-index="7">Correct</p></div>
+<div class="opt"><p class="ol">D</p><p class="ot">55%</p></div>
+</div>
+</div>
+<div class="right">
+<div class="step fragment" data-fragment-index="1">
+<div class="card">
+<p class="lab">RATE OF RETURN ON INVESTMENT</p>
+<p class="main"><span class="mk fragment" data-fragment-index="5" data-until="6">ROI = Income ÷ Invested assets</span></p>
+</div>
+</div>
+<div class="step fragment" data-fragment-index="2">
+<x-shape kind="arrow-down" class="arr"></x-shape>
+<div class="card">
+<p class="lab">INVESTMENT</p>
+<p class="main">Investment = <span class="mk fragment" data-fragment-index="5" data-until="6">$2.4M</span></p>
+</div>
+</div>
+<div class="step fragment" data-fragment-index="3">
+<x-shape kind="arrow-down" class="arr"></x-shape>
+<div class="card">
+<p class="lab">INCOME</p>
+<p class="main">Income = Sales − Expenses</p>
+<p class="calc fragment" data-fragment-index="4">$5.2M − $4.0M = <span class="mk fragment" data-fragment-index="5" data-until="6">$1.2M</span></p>
+</div>
+</div>
+<div class="step fragment" data-fragment-index="6">
+<x-shape kind="arrow-down" class="arr"></x-shape>
+<div class="card dark">
+<p class="lab">ROI</p>
+<p class="main">$1.2M ÷ $2.4M = 50%</p>
+</div>
+</div>
+</div>
+</div>
+<aside>ROI is how much income you generate on the total assets you have.
+Click 1: the ROI formula appears. ROI = Income ÷ Invested assets.
+Click 2: “Investment = $2.4M” appears and “invested assets” is highlighted.
+Click 3: the income formula appears and “sales” and “expenses” are highlighted. Income isn’t given directly, but income = sales − expenses.
+Click 4: $5.2M − $4M = $1.2M.
+Click 5: the formula, $2.4M and $1.2M get highlighted. Now we have everything we need for the formula.
+Click 6: $1.2M ÷ $2.4M = 50%.
+Click 7: C turns green. You’re generating $1.2M of income on $2.4M of assets: 50%.</aside>
+</section>
+<section id="q3" data-transition="fade">
+<div class="cols">
+<div class="left">
+<p class="eyebrow">QUESTION 3</p>
+<div class="qwrap">
+<p class="q">A division has a rate of return on investment of 18% and an investment turnover of 1.5. What is its profit margin?</p>
+<p class="q hl fragment" data-fragment-index="2" data-until="3">A division has a rate of return on investment of 18% and an <span class="kw"><u>investment turnover of 1.5</u></span>. What is its profit margin?</p>
+<p class="q hl fragment" data-fragment-index="4" data-until="4">A division has a <span class="kw"><u>rate of return on investment of 18%</u></span> and an investment turnover of 1.5. What is its profit margin?</p>
+</div>
+<div class="opts">
+<div class="opt"><p class="ol">A</p><p class="ot">10%</p></div>
+<div class="opt ans fragment" data-fragment-index="7"><p class="ol">B</p><p class="ot">12%</p><p class="tag fragment" data-fragment-index="7">Correct</p></div>
+<div class="opt"><p class="ol">C</p><p class="ot">15%</p></div>
+<div class="opt"><p class="ol">D</p><p class="ot">27%</p></div>
+</div>
+</div>
+<div class="right">
+<div class="step fragment" data-fragment-index="1">
+<div class="card">
+<p class="lab">PROFIT MARGIN</p>
+<p class="main"><span class="mk fragment" data-fragment-index="5" data-until="6">Profit margin = Income ÷ Sales</span></p>
+</div>
+</div>
+<div class="step fragment" data-fragment-index="2">
+<x-shape kind="arrow-down" class="arr"></x-shape>
+<div class="card">
+<p class="lab">INVESTMENT TURNOVER: FINDS SALES</p>
+<p class="main">How many dollars of sales each $1 of assets brings in</p>
+<p class="calc fragment" data-fragment-index="3">$100 of assets × 1.5 = <span class="mk fragment" data-fragment-index="5" data-until="6">$150 of sales</span></p>
+</div>
+</div>
+<div class="step fragment" data-fragment-index="4">
+<x-shape kind="arrow-down" class="arr"></x-shape>
+<div class="card">
+<p class="lab">RETURN ON INVESTMENT: FINDS INCOME</p>
+<p class="main">18% of $100 of assets = <span class="mk fragment" data-fragment-index="5" data-until="6">$18 of income</span></p>
+</div>
+</div>
+<div class="step fragment" data-fragment-index="6">
+<x-shape kind="arrow-down" class="arr"></x-shape>
+<div class="card dark">
+<p class="lab">PROFIT MARGIN</p>
+<p class="main">$18 ÷ $150 = 12%</p>
+</div>
+</div>
+</div>
+</div>
+<aside>Recap first: ROI is the income you generate on the total assets you have.
+Click 1: the profit margin formula appears. Profit margin is how much income you keep on the total sales: Income ÷ Sales.
+Click 2: the investment turnover card appears and “investment turnover” is highlighted. Sales isn’t given directly; turnover is the clue.
+Click 3: the example. $100 of assets × 1.5 = $150 of sales.
+Click 4: “18%” is highlighted and the ROI card appears. 18% of $100 = $18 of income.
+Click 5: the formula, $150 of sales and $18 of income get highlighted. Now we can put them in the formula.
+Click 6: $18 ÷ $150 = 12%.
+Click 7: B turns green.</aside>
+</section>
+<section id="q4" data-transition="fade">
+<div class="cols">
+<div class="left">
+<p class="eyebrow">QUESTION 4</p>
+<div class="qwrap">
+<p class="q">The ratio of income from operations to sales is called:</p>
+</div>
+<div class="opts">
+<div class="opt"><p class="ol">A</p><p class="ot">Investment turnover</p></div>
+<div class="opt ans fragment" data-fragment-index="1"><p class="ol">B</p><p class="ot">Profit margin</p><p class="tag fragment" data-fragment-index="1">Correct</p></div>
+<div class="opt"><p class="ol">C</p><p class="ot">Residual income</p></div>
+<div class="opt"><p class="ol">D</p><p class="ot">Operating leverage</p></div>
+</div>
+</div>
+<div class="right"></div>
+</div>
+<aside>Read the question out. Income compared to sales is exactly what we found in Q3: the profit margin.
+Click 1: B turns green. Answer: B, profit margin.</aside>
+</section>
+<section id="q5" data-transition="fade">
+<div class="cols">
+<div class="left">
+<p class="eyebrow">QUESTION 5</p>
+<div class="qwrap">
+<p class="q">Investment centers differ from profit centers because investment centers:</p>
+</div>
+<div class="opts">
+<div class="opt"><p class="ol">A</p><p class="ot">Are responsible for net income only</p></div>
+<div class="opt ans fragment" data-fragment-index="1"><p class="ol">B</p><p class="ot">Can make decisions about invested assets</p><p class="tag fragment" data-fragment-index="1">Correct</p></div>
+<div class="opt"><p class="ol">C</p><p class="ot">Are responsible only for revenues</p></div>
+<div class="opt"><p class="ol">D</p><p class="ot">Have fewer responsibilities than cost centers</p></div>
+</div>
+</div>
+<div class="right"></div>
+</div>
+<aside>Read the question out. Profit centers control costs and revenue. Investment centers can also make decisions about invested assets. That’s the difference.
+Click 1: B turns green. Answer: B.</aside>
+</section>
 <section id="q6" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 6</p><p class="q">Which group includes measures commonly used to evaluate a manager of an investment center?</p><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">Rate of return on investment</p></div><div class="opt"><p class="ol">B</p><p class="ot">Residual income</p></div><div class="opt"><p class="ol">C</p><p class="ot">Divisional income statements</p></div><div class="opt ans fragment" data-fragment-index="4"><p class="ol">D</p><p class="ot">All of these</p><p class="tag fragment" data-fragment-index="4">Correct</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card "><p class="lab">RATE OF RETURN ON INVESTMENT</p><p class="main">Measures investment efficiency</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card "><p class="lab">RESIDUAL INCOME</p><p class="main">Measures income earned above the minimum required</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">DIVISIONAL INCOME STATEMENTS</p><p class="main">Track revenues and expenses</p></div></div></div></div><aside>Read the question out.
 Click 1: Rate Of Return On Investment. Measures investment efficiency
 Click 2: Residual Income. Measures income earned above the minimum required
 Click 3: Divisional Income Statements. Track revenues and expenses
 Click 4: D turns green. Answer: D, All of these.</aside></section>
-<section id="q7" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 7</p><p class="q">ABC Corporation’s Personnel Department has costs of $360,000. It allocates costs based on employee count. The operating divisions have 120, 160, and 120 employees. What is the service department charge rate per employee?</p><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">$800</p></div><div class="opt ans fragment" data-fragment-index="4"><p class="ol">B</p><p class="ot">$900</p><p class="tag fragment" data-fragment-index="4">Correct</p></div><div class="opt"><p class="ol">C</p><p class="ot">$1,000</p></div><div class="opt"><p class="ol">D</p><p class="ot">$1,200</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card"><p class="lab">STEP 1: TOTAL EMPLOYEES</p><p class="main">Add all the employees together</p><p class="calc">120 + 160 + 120 = 400</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">STEP 2: CHARGE RATE</p><p class="main">Total costs ÷ number of employees</p><p class="calc">$360,000 ÷ 400 = $900</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card carry"><p class="lab">TIP: FORMULA</p><p class="main">Charge rate = Total costs ÷ number of employees</p></div></div></div></div><aside>Read the question out.
-Click 1: Step 1: Total Employees. Add all the employees together (120 + 160 + 120 = 400)
-Click 2: Step 2: Charge Rate. Total costs ÷ number of employees ($360,000 ÷ 400 = $900)
-Click 3: Tip: Formula. Charge rate = Total costs ÷ number of employees
-Click 4: B turns green. Answer: B, $900.</aside></section>
-<section id="q8" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 8</p><p class="q">Using the data below, how much total service department cost is allocated to the Micro Division? Graphics Production $240,000 (copies); Accounting $480,000 (invoices); Personnel $360,000 (employees). Micro uses 25,000 copies, processes 600 invoices, and has 120 employees. Across all divisions: 120,000 copies, 2,000 invoices, 400 employees.</p><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">$252,000</p></div><div class="opt"><p class="ol">B</p><p class="ot">$282,000</p></div><div class="opt ans fragment" data-fragment-index="5"><p class="ol">C</p><p class="ot">$302,000</p><p class="tag fragment" data-fragment-index="5">Correct</p></div><div class="opt"><p class="ol">D</p><p class="ot">$342,000</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card"><p class="lab">STEPS 1–2: RATE PER UNIT</p><p class="main">Total cost ÷ total units for each base</p><p class="calc sm">$2 per copy · $240 per invoice<br>$900 per employee</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card"><p class="lab">STEP 3: MICRO’S SHARE</p><p class="main">Rate × Micro’s units</p><p class="calc sm">$2 × 25,000 = $50,000<br>$240 × 600 = $144,000<br>$900 × 120 = $108,000</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">STEP 4: TOTAL ALLOCATED</p><p class="main">Add everything allocated to Micro</p><p class="calc sm">$50,000 + $144,000 + $108,000 = $302,000</p></div></div><div class="step fragment" data-fragment-index="4"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card carry"><p class="lab">TIP: FORMULA</p><p class="main">Rate per unit = Total cost ÷ total units</p></div></div></div></div><aside>Read the question out.
-Click 1: Steps 1–2: Rate Per Unit. Total cost ÷ total units for each base ($2 per copy · $240 per invoice | $900 per employee)
-Click 2: Step 3: Micro’S Share. Rate × Micro’s units ($2 × 25,000 = $50,000 | $240 × 600 = $144,000 | $900 × 120 = $108,000)
-Click 3: Step 4: Total Allocated. Add everything allocated to Micro ($50,000 + $144,000 + $108,000 = $302,000)
-Click 4: Tip. Rate per unit = Total cost ÷ total units.
-Click 5: C turns green. Answer: C, $302,000.</aside></section>
-<section id="q9" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 9</p><p class="q">Product J can be sold for $24 per pound and costs $18.50 per pound to produce. It can be further processed into Product D, which sells for $43 per pound and requires an additional processing cost of $11.75 per pound. What is the differential cost of further processing one pound into Product D?</p><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">$6.50</p></div><div class="opt ans fragment" data-fragment-index="4"><p class="ol">B</p><p class="ot">$11.75</p><p class="tag fragment" data-fragment-index="4">Correct</p></div><div class="opt"><p class="ol">C</p><p class="ot">$18.50</p></div><div class="opt"><p class="ol">D</p><p class="ot">$30.25</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card"><p class="lab">STEP 1: COST OF PRODUCT D</p><p class="main">Original cost plus the additional processing cost</p><p class="calc">$18.50 + $11.75 = $30.25</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">STEP 2: DIFFERENTIAL COST</p><p class="main">Cost of D − original cost of J</p><p class="calc">$30.25 − $18.50 = $11.75</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card carry"><p class="lab">TIP: FORMULA</p><p class="main">Differential cost = Total production and processing cost − original production cost</p></div></div></div></div><aside>Read the question out.
+<section id="q7" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 7</p><div class="qwrap"><p class="q">ABC Corporation’s Personnel Department has costs of $360,000. It allocates costs based on employee count. The operating divisions have 120, 160, and 120 employees. What is the service department charge rate per employee?</p><p class="q hl fragment" data-fragment-index="2" data-until="2">ABC Corporation’s Personnel Department has costs of $360,000. It allocates costs based on employee count. The operating divisions have <span class="kw"><u>120, 160, and 120 employees</u></span>. What is the service department charge rate per employee?</p><p class="q hl fragment" data-fragment-index="3" data-until="3">ABC Corporation’s Personnel Department has costs of <span class="kw"><u>$360,000</u></span>. It allocates costs based on employee count. The operating divisions have 120, 160, and 120 employees. What is the service department charge rate per employee?</p></div><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">$800</p></div><div class="opt ans fragment" data-fragment-index="5"><p class="ol">B</p><p class="ot">$900</p><p class="tag fragment" data-fragment-index="5">Correct</p></div><div class="opt"><p class="ol">C</p><p class="ot">$1,000</p></div><div class="opt"><p class="ol">D</p><p class="ot">$1,200</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card carry"><p class="lab">COST ACCOUNTING LINK</p><p class="main">Cost allocation: a service department’s cost is spread across the divisions that use it</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card"><p class="lab">STEP 1: TOTAL EMPLOYEES</p><p class="main">Add all the employees together</p><p class="calc">120 + 160 + 120 = <span class="mk fragment" data-fragment-index="3" data-until="3">400</span></p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">STEP 2: CHARGE RATE</p><p class="main">Total costs ÷ number of employees</p><p class="calc">$360,000 ÷ 400 = $900</p></div></div><div class="step fragment" data-fragment-index="4"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card carry"><p class="lab">TIP: FORMULA</p><p class="main">Charge rate = Total costs ÷ number of employees</p></div></div></div></div><aside>Read the question out.
+Click 1: Cost Accounting Link. Cost allocation: a service department’s cost is spread across the divisions that use it
+Click 2: Step 1: Total Employees. Add all the employees together (120 + 160 + 120 = 400)
+Click 3: Step 2: Charge Rate. Total costs ÷ number of employees ($360,000 ÷ 400 = $900)
+Click 4: Tip: Formula. Charge rate = Total costs ÷ number of employees
+Click 5: B turns green. Answer: B, $900.</aside></section>
+<section id="q8" class="tight" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 8</p><div class="qwrap"><p class="q">Using the data below, how much total service department cost is allocated to the Micro Division? Graphics Production $240,000 (copies); Accounting $480,000 (invoices); Personnel $360,000 (employees). Micro uses 25,000 copies, processes 600 invoices, and has 120 employees. Across all divisions: 120,000 copies, 2,000 invoices, 400 employees.</p><p class="q hl fragment" data-fragment-index="2" data-until="2">Using the data below, how much total service department cost is allocated to the Micro Division? Graphics Production <span class="kw"><u>$240,000 (copies); Accounting $480,000 (invoices); Personnel $360,000 (employees)</u></span>. Micro uses 25,000 copies, processes 600 invoices, and has 120 employees. Across all divisions: <span class="kw"><u>120,000 copies, 2,000 invoices, 400 employees</u></span>.</p><p class="q hl fragment" data-fragment-index="3" data-until="3">Using the data below, how much total service department cost is allocated to the Micro Division? Graphics Production $240,000 (copies); Accounting $480,000 (invoices); Personnel $360,000 (employees). Micro uses <span class="kw"><u>25,000 copies, processes 600 invoices, and has 120 employees</u></span>. Across all divisions: 120,000 copies, 2,000 invoices, 400 employees.</p></div><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">$252,000</p></div><div class="opt"><p class="ol">B</p><p class="ot">$282,000</p></div><div class="opt ans fragment" data-fragment-index="6"><p class="ol">C</p><p class="ot">$302,000</p><p class="tag fragment" data-fragment-index="6">Correct</p></div><div class="opt"><p class="ol">D</p><p class="ot">$342,000</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card carry"><p class="lab">COST ACCOUNTING LINK</p><p class="main">Service costs are allocated to divisions to find their full cost</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card"><p class="lab">STEPS 1–2: RATE PER UNIT</p><p class="main">Total cost ÷ total units for each base</p><p class="calc sm"><span class="mk fragment" data-fragment-index="3" data-until="3">$2</span> per copy · <span class="mk fragment" data-fragment-index="3" data-until="3">$240</span> per invoice<br><span class="mk fragment" data-fragment-index="3" data-until="3">$900</span> per employee</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card"><p class="lab">STEP 3: MICRO’S SHARE</p><p class="main">Rate × Micro’s units</p><p class="calc sm">$2 × 25,000 = <span class="mk fragment" data-fragment-index="4" data-until="4">$50,000</span><br>$240 × 600 = <span class="mk fragment" data-fragment-index="4" data-until="4">$144,000</span><br>$900 × 120 = <span class="mk fragment" data-fragment-index="4" data-until="4">$108,000</span></p></div></div><div class="step fragment" data-fragment-index="4"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">STEP 4: TOTAL ALLOCATED</p><p class="main">Add everything allocated to Micro</p><p class="calc sm">$50,000 + $144,000 + $108,000 = $302,000</p></div></div><div class="step fragment" data-fragment-index="5"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card carry"><p class="lab">TIP: FORMULA</p><p class="main">Rate per unit = Total cost ÷ total units</p></div></div></div></div><aside>Read the question out.
+Click 1: Cost Accounting Link. Service costs are allocated to divisions to find their full cost
+Click 2: Steps 1–2: Rate Per Unit. Total cost ÷ total units for each base ($2 per copy · $240 per invoice | $900 per employee)
+Click 3: Step 3: Micro’S Share. Rate × Micro’s units ($2 × 25,000 = $50,000 | $240 × 600 = $144,000 | $900 × 120 = $108,000)
+Click 4: Step 4: Total Allocated. Add everything allocated to Micro ($50,000 + $144,000 + $108,000 = $302,000)
+Click 5: Tip: Formula. Rate per unit = Total cost ÷ total units
+Click 6: C turns green. Answer: C, $302,000.</aside></section>
+<section id="q9" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 9</p><div class="qwrap"><p class="q">Product J can be sold for $24 per pound and costs $18.50 per pound to produce. It can be further processed into Product D, which sells for $43 per pound and requires an additional processing cost of $11.75 per pound. What is the differential cost of further processing one pound into Product D?</p><p class="q hl fragment" data-fragment-index="1" data-until="1">Product J can be sold for $24 per pound and <span class="kw"><u>costs $18.50 per pound to produce</u></span>. It can be further processed into Product D, which sells for $43 per pound and requires an <span class="kw"><u>additional processing cost of $11.75 per pound</u></span>. What is the differential cost of further processing one pound into Product D?</p><p class="q hl fragment" data-fragment-index="2" data-until="2">Product J can be sold for $24 per pound and <span class="kw"><u>costs $18.50 per pound to produce</u></span>. It can be further processed into Product D, which sells for $43 per pound and requires an additional processing cost of $11.75 per pound. What is the <span class="kw"><u>differential cost of further processing one pound into Product D</u></span>?</p></div><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">$6.50</p></div><div class="opt ans fragment" data-fragment-index="5"><p class="ol">B</p><p class="ot">$11.75</p><p class="tag fragment" data-fragment-index="5">Correct</p></div><div class="opt"><p class="ol">C</p><p class="ot">$18.50</p></div><div class="opt"><p class="ol">D</p><p class="ot">$30.25</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card"><p class="lab">STEP 1: COST OF PRODUCT D</p><p class="main">Original cost plus the additional processing cost</p><p class="calc">$18.50 + $11.75 = <span class="mk fragment" data-fragment-index="2" data-until="2">$30.25</span></p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">STEP 2: DIFFERENTIAL COST</p><p class="main">Cost of D − original cost of J</p><p class="calc">$30.25 − $18.50 = $11.75</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card carry"><p class="lab">TIP: FORMULA</p><p class="main">Differential cost = Total production and processing cost − original production cost</p></div></div><div class="step fragment" data-fragment-index="4"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card carry"><p class="lab">NOTE</p><p class="main">Differential cost = Incremental cost</p></div></div></div></div><aside>Read the question out.
 Click 1: Step 1: Cost Of Product D. Original cost plus the additional processing cost ($18.50 + $11.75 = $30.25)
 Click 2: Step 2: Differential Cost. Cost of D − original cost of J ($30.25 − $18.50 = $11.75)
 Click 3: Tip: Formula. Differential cost = Total production and processing cost − original production cost
-Click 4: B turns green. Answer: B, $11.75.</aside></section>
-<section id="q10" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 10</p><p class="q">Product B currently sells for $54 per pound. Further processing would create Product C, which sells for $86 per pound and requires an additional cost of $14.50 per pound. What is the differential revenue from selling Product C instead of Product B?</p><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">$14.50</p></div><div class="opt ans fragment" data-fragment-index="4"><p class="ol">B</p><p class="ot">$32</p><p class="tag fragment" data-fragment-index="4">Correct</p></div><div class="opt"><p class="ol">C</p><p class="ot">$46.50</p></div><div class="opt"><p class="ol">D</p><p class="ot">$86</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card dark"><p class="lab">DIFFERENTIAL REVENUE</p><p class="main">Selling price of C − selling price of B</p><p class="calc">$86 − $54 = $32 per pound</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card carry"><p class="lab">TIP: FORMULA</p><p class="main">Differential revenue = Selling price of C − selling price of B</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card carry"><p class="lab">WATCH OUT</p><p class="main">The $14.50 is a cost, so it is not part of revenue</p></div></div></div></div><aside>Read the question out.
+Click 4: Note. Differential cost = Incremental cost.
+Click 5: B turns green. Answer: B, $11.75.</aside></section>
+<section id="q10" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 10</p><div class="qwrap"><p class="q">Product B currently sells for $54 per pound. Further processing would create Product C, which sells for $86 per pound and requires an additional cost of $14.50 per pound. What is the differential revenue from selling Product C instead of Product B?</p><p class="q hl fragment" data-fragment-index="1" data-until="1">Product B currently sells for <span class="kw"><u>$54 per pound</u></span>. Further processing would create Product C, which sells for <span class="kw"><u>$86 per pound</u></span> and requires an additional cost of $14.50 per pound. What is the differential revenue from selling Product C instead of Product B?</p><p class="q hl fragment" data-fragment-index="3" data-until="3">Product B currently sells for $54 per pound. Further processing would create Product C, which sells for $86 per pound and requires an <span class="kw"><u>additional cost of $14.50 per pound</u></span>. What is the differential revenue from selling Product C instead of Product B?</p></div><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">$14.50</p></div><div class="opt ans fragment" data-fragment-index="4"><p class="ol">B</p><p class="ot">$32</p><p class="tag fragment" data-fragment-index="4">Correct</p></div><div class="opt"><p class="ol">C</p><p class="ot">$46.50</p></div><div class="opt"><p class="ol">D</p><p class="ot">$86</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card dark"><p class="lab">DIFFERENTIAL REVENUE</p><p class="main">Selling price of C − selling price of B</p><p class="calc">$86 − $54 = $32 per pound</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card carry"><p class="lab">TIP: FORMULA</p><p class="main">Differential revenue = Selling price of C − selling price of B</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card carry"><p class="lab">WATCH OUT</p><p class="main">The $14.50 is a cost, so it is not part of revenue</p></div></div></div></div><aside>Read the question out.
 Click 1: Differential Revenue. Selling price of C − selling price of B ($86 − $54 = $32 per pound)
 Click 2: Tip: Formula. Differential revenue = Selling price of C − selling price of B
 Click 3: Watch Out. The $14.50 is a cost, so it is not part of revenue
 Click 4: B turns green. Answer: B, $32.</aside></section>
-<section id="q11" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 11</p><p class="q">A firm could earn an additional $75,000 annually by working an extra day each month. If it chooses to keep its current schedule, the forgone income is an example of:</p><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">Sunk cost</p></div><div class="opt"><p class="ol">B</p><p class="ot">Differential cost</p></div><div class="opt ans fragment" data-fragment-index="4"><p class="ol">C</p><p class="ot">Opportunity cost</p><p class="tag fragment" data-fragment-index="4">Correct</p></div><div class="opt"><p class="ol">D</p><p class="ot">Differential revenue</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card "><p class="lab">1. SPOT THE CHOICE</p><p class="main">The company chose to keep its current schedule</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card "><p class="lab">2. FIND WHAT IS GIVEN UP</p><p class="main">By keeping it, the company gives up $75,000 of additional income</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">3. NAME IT</p><p class="main">The value of the next best alternative you give up is an opportunity cost</p></div></div></div></div><aside>Read the question out.
+<section id="q11" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 11</p><div class="qwrap"><p class="q">A firm could earn an additional $75,000 annually by working an extra day each month. If it chooses to keep its current schedule, the forgone income is an example of:</p><p class="q hl fragment" data-fragment-index="1" data-until="1">A firm could earn an additional $75,000 annually by working an extra day each month. If it <span class="kw"><u>chooses to keep its current schedule</u></span>, the forgone income is an example of:</p><p class="q hl fragment" data-fragment-index="2" data-until="2">A firm could earn an additional <span class="kw"><u>$75,000 annually</u></span> by working an extra day each month. If it chooses to keep its current schedule, the forgone income is an example of:</p></div><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">Sunk cost</p></div><div class="opt"><p class="ol">B</p><p class="ot">Differential cost</p></div><div class="opt ans fragment" data-fragment-index="4"><p class="ol">C</p><p class="ot">Opportunity cost</p><p class="tag fragment" data-fragment-index="4">Correct</p></div><div class="opt"><p class="ol">D</p><p class="ot">Differential revenue</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card "><p class="lab">1. SPOT THE CHOICE</p><p class="main">The company chose to keep its current schedule</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card "><p class="lab">2. FIND WHAT IS GIVEN UP</p><p class="main">By keeping it, the company gives up $75,000 of additional income</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">3. NAME IT</p><p class="main">The value of the next best alternative you give up is an opportunity cost</p></div></div></div></div><aside>Read the question out.
 Click 1: 1. Spot The Choice. The company chose to keep its current schedule
 Click 2: 2. Find What Is Given Up. By keeping it, the company gives up $75,000 of additional income
 Click 3: 3. Name It. The value of the next best alternative you give up is an opportunity cost
@@ -133,12 +405,12 @@ Click 1: 1. Find The Clue. Prices other providers charge for the same product: t
 Click 2: 2. Process Of Elimination. Demand-based pricing looks at customer demand. Total-cost and cost-plus pricing start from internal costs
 Click 3: 3. Identify D. Competition-based pricing sets price by what competitors charge
 Click 4: D turns green. Answer: D, Competition-based pricing.</aside></section>
-<section id="q15" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 15</p><p class="q">A company makes Products X and Y and can sell all it produces. Machine hours are limited. Product X sells for $38, has variable cost of $26, and takes 6 machine hours. Product Y sells for $52, has variable cost of $32, and takes 8 machine hours. Which product earns the higher contribution margin per machine hour?</p><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">Product X</p></div><div class="opt ans fragment" data-fragment-index="4"><p class="ol">B</p><p class="ot">Product Y</p><p class="tag fragment" data-fragment-index="4">Correct</p></div><div class="opt"><p class="ol">C</p><p class="ot">They earn the same contribution margin per hour</p></div><div class="opt"><p class="ol">D</p><p class="ot">Neither product has a positive contribution margin</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card"><p class="lab">PRODUCT X</p><p class="main">Selling price − variable cost, then ÷ machine hours</p><p class="calc sm">$38 − $26 = $12<br>$12 ÷ 6 = $2.00 per hour</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card"><p class="lab">PRODUCT Y</p><p class="main">Selling price − variable cost, then ÷ machine hours</p><p class="calc sm">$52 − $32 = $20<br>$20 ÷ 8 = $2.50 per hour</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">COMPARE</p><p class="main">$2.50 per hour beats $2.00 per hour: Product Y</p></div></div></div></div><aside>Read the question out.
+<section id="q15" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 15</p><div class="qwrap"><p class="q">A company makes Products X and Y and can sell all it produces. Machine hours are limited. Product X sells for $38, has variable cost of $26, and takes 6 machine hours. Product Y sells for $52, has variable cost of $32, and takes 8 machine hours. Which product earns the higher contribution margin per machine hour?</p><p class="q hl fragment" data-fragment-index="1" data-until="1">A company makes Products X and Y and can sell all it produces. Machine hours are limited. <span class="kw"><u>Product X sells for $38, has variable cost of $26, and takes 6 machine hours</u></span>. Product Y sells for $52, has variable cost of $32, and takes 8 machine hours. Which product earns the higher contribution margin per machine hour?</p><p class="q hl fragment" data-fragment-index="2" data-until="2">A company makes Products X and Y and can sell all it produces. Machine hours are limited. Product X sells for $38, has variable cost of $26, and takes 6 machine hours. <span class="kw"><u>Product Y sells for $52, has variable cost of $32, and takes 8 machine hours</u></span>. Which product earns the higher contribution margin per machine hour?</p><p class="q hl fragment" data-fragment-index="3" data-until="3">A company makes Products X and Y and can sell all it produces. Machine hours are limited. Product X sells for $38, has variable cost of $26, and takes 6 machine hours. Product Y sells for $52, has variable cost of $32, and takes 8 machine hours. <span class="kw"><u>Which product earns the higher contribution margin per machine hour</u></span>?</p></div><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">Product X</p></div><div class="opt ans fragment" data-fragment-index="4"><p class="ol">B</p><p class="ot">Product Y</p><p class="tag fragment" data-fragment-index="4">Correct</p></div><div class="opt"><p class="ol">C</p><p class="ot">They earn the same contribution margin per hour</p></div><div class="opt"><p class="ol">D</p><p class="ot">Neither product has a positive contribution margin</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card"><p class="lab">PRODUCT X</p><p class="main">Selling price − variable cost, then ÷ machine hours</p><p class="calc sm">$38 − $26 = $12<br>$12 ÷ 6 = <span class="mk fragment" data-fragment-index="3" data-until="3">$2.00 per hour</span></p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card"><p class="lab">PRODUCT Y</p><p class="main">Selling price − variable cost, then ÷ machine hours</p><p class="calc sm">$52 − $32 = $20<br>$20 ÷ 8 = <span class="mk fragment" data-fragment-index="3" data-until="3">$2.50 per hour</span></p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">COMPARE</p><p class="main">$2.50 per hour beats $2.00 per hour: Product Y</p></div></div></div></div><aside>Read the question out.
 Click 1: Product X. Selling price − variable cost, then ÷ machine hours ($38 − $26 = $12 | $12 ÷ 6 = $2.00 per hour)
 Click 2: Product Y. Selling price − variable cost, then ÷ machine hours ($52 − $32 = $20 | $20 ÷ 8 = $2.50 per hour)
 Click 3: Compare. $2.50 per hour beats $2.00 per hour: Product Y
 Click 4: B turns green. Answer: B, Product Y.</aside></section>
-<section id="q16" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 16</p><p class="q">A proposed investment of $120,000 has a five-year useful life, straight-line depreciation, and no residual value. What is the average investment?</p><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">$24,000</p></div><div class="opt"><p class="ol">B</p><p class="ot">$48,000</p></div><div class="opt ans fragment" data-fragment-index="4"><p class="ol">C</p><p class="ot">$60,000</p><p class="tag fragment" data-fragment-index="4">Correct</p></div><div class="opt"><p class="ol">D</p><p class="ot">$120,000</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card "><p class="lab">STEPS 1–2: THE INPUTS</p><p class="main">Initial investment $120,000, residual value $0</p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card "><p class="lab">STEP 3: THE FORMULA</p><p class="main">(Initial investment + Residual value) ÷ 2</p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">AVERAGE INVESTMENT</p><p class="main">Apply the formula</p><p class="calc">($120,000 + $0) ÷ 2 = $60,000</p></div></div></div></div><aside>Read the question out.
+<section id="q16" data-transition="fade"><div class="cols"><div class="left"><p class="eyebrow">QUESTION 16</p><div class="qwrap"><p class="q">A proposed investment of $120,000 has a five-year useful life, straight-line depreciation, and no residual value. What is the average investment?</p><p class="q hl fragment" data-fragment-index="1" data-until="1">A proposed investment of <span class="kw"><u>$120,000</u></span> has a five-year useful life, straight-line depreciation, and <span class="kw"><u>no residual value</u></span>. What is the average investment?</p><p class="q hl fragment" data-fragment-index="3" data-until="3">A proposed investment of <span class="kw"><u>$120,000</u></span> has a five-year useful life, straight-line depreciation, and <span class="kw"><u>no residual value</u></span>. What is the average investment?</p></div><div class="opts"><div class="opt"><p class="ol">A</p><p class="ot">$24,000</p></div><div class="opt"><p class="ol">B</p><p class="ot">$48,000</p></div><div class="opt ans fragment" data-fragment-index="4"><p class="ol">C</p><p class="ot">$60,000</p><p class="tag fragment" data-fragment-index="4">Correct</p></div><div class="opt"><p class="ol">D</p><p class="ot">$120,000</p></div></div></div><div class="right"><div class="step fragment" data-fragment-index="1"><div class="card "><p class="lab">STEPS 1–2: THE INPUTS</p><p class="main">Initial investment <span class="mk fragment" data-fragment-index="3" data-until="3">$120,000</span>, residual value <span class="mk fragment" data-fragment-index="3" data-until="3">$0</span></p></div></div><div class="step fragment" data-fragment-index="2"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card "><p class="lab">STEP 3: THE FORMULA</p><p class="main"><span class="mk fragment" data-fragment-index="3" data-until="3">(Initial investment + Residual value) ÷ 2</span></p></div></div><div class="step fragment" data-fragment-index="3"><x-shape kind="arrow-down" style="background:#B9AE97;width:26px;height:40px"></x-shape><div class="card dark"><p class="lab">AVERAGE INVESTMENT</p><p class="main">Apply the formula</p><p class="calc">($120,000 + $0) ÷ 2 = $60,000</p></div></div></div></div><aside>Read the question out.
 Click 1: Steps 1–2: The Inputs. Initial investment $120,000, residual value $0
 Click 2: Step 3: The Formula. (Initial investment + Residual value) ÷ 2
 Click 3: Average Investment. Apply the formula (($120,000 + $0) ÷ 2 = $60,000)
@@ -171,7 +443,8 @@ function render() {
     sl.classList.toggle('active', i === s);
     if (i === s) sl.querySelectorAll('.fragment').forEach(f => {
       const k = +f.dataset.fragmentIndex || 0;
-      f.classList.toggle('visible', k <= step);
+      const u = f.dataset.until ? +f.dataset.until : Infinity;
+      f.classList.toggle('visible', k <= step && step <= u);
       f.classList.toggle('current-fragment', k === step);
     });
   });
